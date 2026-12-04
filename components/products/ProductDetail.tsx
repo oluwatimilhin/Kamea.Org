@@ -1,0 +1,18 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, Heart, Minus, Plus } from "lucide-react";
+import { useState } from "react";
+import { Product } from "@/types";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
+import { formatPrice } from "@/lib/currency";
+import { ProductGrid } from "./ProductGrid";
+import { products } from "@/data/products";
+
+export function ProductDetail({ product }: { product?: Product }) {
+  if (!product) return <div className="container-shell py-24 text-center"><h1 className="font-serif text-4xl">That piece has gone wandering.</h1><Link href="/shop" className="mt-6 inline-block underline">Back to shop</Link></div>;
+  const { addItem } = useCart(); const { ids, toggle } = useWishlist(); const [color, setColor] = useState(product.colors[0]); const [quantity, setQuantity] = useState(1); const [added, setAdded] = useState(false);
+  const add = () => { addItem(product, quantity, color); setAdded(true); setTimeout(() => setAdded(false), 1800); };
+  return <div className="container-shell py-10 sm:py-16"><Link href="/shop" className="mb-8 inline-flex items-center gap-2 text-xs font-semibold"><ArrowLeft size={14}/> Back to collection</Link><div className="grid gap-10 lg:grid-cols-2"><div className="grid grid-cols-2 gap-3">{product.images.map((image, i) => <div key={image} className={`relative aspect-[.82] overflow-hidden bg-[#eee6db] ${i === 0 ? "col-span-2" : ""}`}><Image src={image} alt={`${product.name} view ${i + 1}`} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 45vw"/></div>)}</div><div className="lg:pl-10"><p className="eyebrow">{product.category.replace("-", " & ")}</p><h1 className="mt-4 font-serif text-5xl leading-tight">{product.name}</h1><p className="mt-4 text-lg text-[#795c46]">{formatPrice(product.price)}</p><p className="mt-7 text-sm leading-7 text-[#735f4c]">{product.description}</p><div className="mt-8 border-y border-[#e9e1d7] py-6"><p className="text-xs font-bold uppercase tracking-[.13em]">Variation</p><div className="mt-3 flex flex-wrap gap-2">{product.colors.map(item => <button key={item} onClick={() => setColor(item)} className={`border px-4 py-2 text-sm ${color === item ? "border-[#795c46] bg-[#f5efe6]" : "border-[#dfd4c7]"}`}>{item}</button>)}</div></div><div className="mt-7 flex gap-3"><div className="flex items-center border border-[#d9cbbd]"><button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-3"><Minus size={14}/></button><span className="w-8 text-center text-sm">{quantity}</span><button onClick={() => setQuantity(Math.min(99, quantity + 1))} className="p-3"><Plus size={14}/></button></div><button onClick={add} className="flex-1 bg-[#463528] py-3 text-sm font-bold text-white">{added ? "Added to your bag" : "Add to bag"}</button><button aria-label="Toggle wishlist" onClick={() => toggle(product.id)} className="border border-[#d9cbbd] px-4"><Heart size={19} fill={ids.includes(product.id) ? "#795c46" : "none"} color="#795c46"/></button></div><p className="mt-5 text-xs text-[#8d7863]">{product.stockStatus} · Orders are confirmed via WhatsApp.</p><div className="mt-10"><p className="eyebrow">Details</p><ul className="mt-4 space-y-2 text-sm leading-6 text-[#735f4c]">{product.specifications.map(spec => <li key={spec}>— {spec}</li>)}</ul></div></div></div><section className="mt-24 border-t border-[#e9e1d7] pt-16"><p className="eyebrow">You may also like</p><div className="mt-7"><ProductGrid products={products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4)}/></div></section></div>;
+}

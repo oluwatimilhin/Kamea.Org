@@ -1,0 +1,1 @@
+export function AnnouncementBar() { return <div className="bg-[#795C46] px-4 py-2 text-center text-[11px] font-semibold tracking-[.12em] text-white">Welcome to Kamea — Little Things, Beautifully Made.</div>; }
