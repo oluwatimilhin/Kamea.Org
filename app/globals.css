@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-:root { --cream: #faf8f4; --ink: #463528; --brown: #795c46; --beige: #e8dccb; --line: #e9e1d7; color-scheme: light; }
-:root[data-theme="dark"] { --cream: #211c18; --ink: #f5eee7; --brown: #d2a982; --beige: #4a3b30; --line: #59483b; color-scheme: dark; }
+:root { --cream: #faf8f4; --ink: #463528; --brown: #795c46; --beige: #e8dccb; --line: #e9e1d7; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { background: var(--cream); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
@@ -11,15 +10,3 @@ button, a, input, select, textarea { transition: all .2s ease; }
 .eyebrow { color: var(--brown); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .focus-ring:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 
-/* Existing product surfaces use a small set of inline palette colors. These
-   mappings keep those surfaces readable when the selected theme is dark. */
-[data-theme="dark"] body { background: var(--cream); color: var(--ink); }
-[data-theme="dark"] [class*="bg-[#faf8f4]"], [data-theme="dark"] [style*="#faf8f4"] { background-color: var(--cream) !important; }
-[data-theme="dark"] [class*="bg-[#f5efe6]"], [data-theme="dark"] [style*="#f5efe6"] { background-color: #302820 !important; }
-[data-theme="dark"] [class*="bg-[#eee6db]"], [data-theme="dark"] [style*="#eee6db"] { background-color: #3a2e25 !important; }
-[data-theme="dark"] [class*="bg-[#e8dccb]"], [data-theme="dark"] [style*="#e8dccb"] { background-color: var(--beige) !important; }
-[data-theme="dark"] [class*="text-[#463528]"], [data-theme="dark"] [style*="#463528"] { color: var(--ink) !important; }
-[data-theme="dark"] [class*="text-[#735f4c]"], [data-theme="dark"] [style*="#735f4c"], [data-theme="dark"] [class*="text-[#6d5a4a]"] { color: #d2c0ae !important; }
-[data-theme="dark"] [class*="text-[#8d7863]"], [data-theme="dark"] [style*="#8d7863"] { color: #c4ad98 !important; }
-[data-theme="dark"] [class*="border-[#e9e1d7]"], [data-theme="dark"] [style*="#e9e1d7"] { border-color: var(--line) !important; }
-[data-theme="dark"] input, [data-theme="dark"] textarea, [data-theme="dark"] select { background: #2b231e; color: var(--ink); border-color: var(--line); }
