@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isOwnerEmail } from "@/lib/admin-auth";
 
 export async function proxy(request: NextRequest) {
   if (!request.nextUrl.pathname.startsWith("/admin") || request.nextUrl.pathname === "/admin/login") return NextResponse.next();
@@ -8,7 +9,8 @@ export async function proxy(request: NextRequest) {
   if (accessToken && supabaseUrl && supabaseAnonKey) {
     try {
       const response = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${accessToken}` }, cache: "no-store" });
-      if (response.ok) return NextResponse.next();
+      const user = await response.json();
+      if (response.ok && isOwnerEmail(user.email)) return NextResponse.next();
     } catch {}
   }
   const loginUrl = new URL("/admin/login", request.url);
