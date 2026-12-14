@@ -15,6 +15,9 @@ create table if not exists public.products (
 
 alter table public.products enable row level security;
 
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+
 drop policy if exists "Public can view products" on public.products;
 create policy "Public can view products" on public.products for select using (true);
 

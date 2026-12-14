@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const product = await request.json() as Product;
     const { url, key } = supabaseRestUrl("products");
     const response = await fetch(url, { method: "POST", headers: { apikey: key, Authorization: `Bearer ${token}`, "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(productToRow(product)), cache: "no-store" });
-    if (!response.ok) return NextResponse.json({ error: "Unable to save product. Run the Supabase catalogue SQL setup first." }, { status: 502 });
+    if (!response.ok) { const error = await response.json().catch(() => null); return NextResponse.json({ error: error?.message || "Unable to save product. Run the Supabase catalogue SQL setup first." }, { status: 502 }); }
     return NextResponse.json({ product: productFromRow((await response.json())[0]) });
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to save product." }, { status: 500 }); }
 }
