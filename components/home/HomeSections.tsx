@@ -1,12 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories } from "@/data/categories";
-import { products } from "@/data/products";
 import { ProductGrid } from "@/components/products/ProductGrid";
+import { useCatalog } from "@/context/CatalogContext";
 import { NewsletterForm } from "./NewsletterForm";
 
 export function HomeSections() {
+  const { products } = useCatalog();
   return <>
     <section className="container-shell grid min-h-[590px] items-center gap-10 py-10 lg:grid-cols-[.9fr_1.1fr] lg:py-16"><div className="order-2 lg:order-1"><p className="eyebrow">The Kamea edit</p><h1 className="mt-5 max-w-xl font-serif text-5xl leading-[1.04] sm:text-7xl">Beautiful finds for everyday living.</h1><p className="mt-6 max-w-md text-base leading-7 text-[#735f4c]">Discover thoughtfully selected pieces, from cozy crochet creations and stylish bags to everyday essentials and meaningful gifts.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/shop" className="bg-[#463528] px-7 py-4 text-sm font-bold text-white hover:bg-[#795c46]">Shop now</Link><Link href="#categories" className="border border-[#bfae9c] px-7 py-4 text-sm font-bold text-[#463528] hover:bg-[#f5efe6]">Explore collections</Link></div></div><div className="relative order-1 aspect-[1.1] overflow-hidden bg-[#e8dccb] lg:order-2"><Image src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1400&q=90" alt="Warmly styled Kamea lifestyle collection" fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 55vw"/><div className="absolute bottom-5 left-5 bg-[#faf8f4]/90 px-4 py-3 text-xs tracking-wide">Small pleasures, thoughtfully found.</div></div></section>
     <section id="categories" className="bg-[#f5efe6] py-20"><div className="container-shell"><div className="flex items-end justify-between"><div><p className="eyebrow">Find your feeling</p><h2 className="mt-3 font-serif text-4xl">Shop by category</h2></div><Link href="/shop" className="hidden items-center gap-1 text-sm font-semibold sm:flex">View all <ArrowUpRight size={15}/></Link></div><div className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-5">{categories.map(category => <Link href={`/shop?category=${category.slug}`} key={category.slug} className="group"><div className="relative aspect-[.8] overflow-hidden"><Image src={category.image} alt={category.name} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="20vw"/><div className="absolute inset-0 bg-gradient-to-t from-[#463528]/80 to-transparent"/><div className="absolute bottom-4 left-4 text-white"><p className="font-serif text-xl">{category.name}</p><p className="mt-1 text-[10px] uppercase tracking-widest opacity-80">Explore</p></div></div></Link>)}</div></div></section>
