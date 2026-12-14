@@ -29,3 +29,4 @@ create policy "Authenticated admins can update products" on public.products for 
 
 drop policy if exists "Authenticated admins can delete products" on public.products;
 create policy "Authenticated admins can delete products" on public.products for delete to authenticated using (true);
+b
