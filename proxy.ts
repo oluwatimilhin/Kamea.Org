@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isOwnerEmail } from "@/lib/admin-auth";
 
 export async function proxy(request: NextRequest) {
-  if (!request.nextUrl.pathname.startsWith("/admin") || request.nextUrl.pathname === "/admin/login") return NextResponse.next();
+  if (!request.nextUrl.pathname.startsWith("/admin") || request.nextUrl.pathname === "/admin/login" || request.nextUrl.pathname === "/admin/setup") return NextResponse.next();
   const accessToken = request.cookies.get("kamea-access-token")?.value;
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
