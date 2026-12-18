@@ -22,8 +22,8 @@ export default function About() {
       <section className="container-shell grid items-center gap-10 pb-20 md:grid-cols-2">
         <div className="relative aspect-[.9] overflow-hidden">
           <Image
-            src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=85"
-            alt="A warm, personal moment that reflects the Kamea spirit"
+            src="/about.jpeg"
+            alt="Kamea arts and crafts"
             fill
             className="object-cover"
           />
