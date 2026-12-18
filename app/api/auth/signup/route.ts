@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   try {
     const { email, password, setupToken } = await request.json();
     const expectedToken = process.env.KAMEA_ADMIN_SETUP_TOKEN?.trim();
-    if (!expectedToken || setupToken !== expectedToken) return NextResponse.json({ error: "This private setup link is invalid or expired." }, { status: 403 });
+    if (!expectedToken || typeof setupToken !== "string" || setupToken.trim() !== expectedToken) return NextResponse.json({ error: "This private setup link is invalid or expired." }, { status: 403 });
     if (!isOwnerEmail(email)) return NextResponse.json({ error: "Only the configured store owner can create this account." }, { status: 403 });
     if (!password || password.length < 6) return NextResponse.json({ error: "Use a password of at least 6 characters." }, { status: 400 });
     const response = await supabaseAuthRequest("signup", { email, password });
