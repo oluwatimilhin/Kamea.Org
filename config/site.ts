@@ -4,7 +4,7 @@ export const siteConfig = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "233505698067",
   currency: "GHS",
   locale: "en-GH",
-  contactEmail: "hello@kamea.example",
+  contactEmail: "kamea.anc@gmail.com",
   phone: "+233 00 000 0000",
   address: "Accra, Ghana",
   socials: { Instagram: "https://instagram.com", Facebook: "https://facebook.com", TikTok: "https://tiktok.com" },
